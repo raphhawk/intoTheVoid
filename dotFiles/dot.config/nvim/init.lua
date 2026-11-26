@@ -88,109 +88,112 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 })
 
 -- colorscheme settings
-vim.cmd.colorscheme("elflord")
+vim.cmd.colorscheme("falcon")
 local transparent = true -- Default state on startup
+local colorscheme_consistancy = true
 
 local function set_custom_highlights()
-  local function hl_of(group)
-    return vim.api.nvim_get_hl(0, { name = group, link = false })
-  end
+  if colorscheme_consistancy then
+    local function hl_of(group)
+      return vim.api.nvim_get_hl(0, { name = group, link = false })
+    end
 
-  local normal = hl_of("Normal")
-  -- If transparent is true, use "NONE"; otherwise match the theme's main background
-  local bg = transparent and "NONE" or (normal.bg or "NONE")
+    local normal = hl_of("Normal")
+    -- If transparent is true, use "NONE"; otherwise match the theme's main background
+    local bg = transparent and "NONE" or (normal.bg or "NONE")
 
-  local c = {
-    fg     = normal.fg or "#c0caf5",
-    white  = "#FFFFFF",
-    dim    = hl_of("Comment").fg or "#565f89",
-    accent = hl_of("Function").fg or "#7aa2f7",
-    orange = hl_of("Constant").fg or "#ff9e64",
-    purple = hl_of("Keyword").fg or "#bb9af7",
-    green  = hl_of("String").fg or "#9ece6a",
-    yellow = hl_of("WarningMsg").fg or "#e0af68",
-    red    = hl_of("ErrorMsg").fg or "#f7768e",
-    cyan   = hl_of("Special").fg or "#7dcfff",
-  }
+    local c = {
+      fg     = normal.fg or "#c0caf5",
+      white  = "#FFFFFF",
+      dim    = hl_of("Comment").fg or "#565f89",
+      accent = hl_of("Function").fg or "#7aa2f7",
+      orange = hl_of("Constant").fg or "#ff9e64",
+      purple = hl_of("Keyword").fg or "#bb9af7",
+      green  = hl_of("String").fg or "#9ece6a",
+      yellow = hl_of("WarningMsg").fg or "#e0af68",
+      red    = hl_of("ErrorMsg").fg or "#f7768e",
+      cyan   = hl_of("Special").fg or "#7dcfff",
+    }
 
-  local groups = {
-    -- Core Backgrounds
-    Normal                   = { fg = c.fg, bg = bg },
-    NormalNC                 = { fg = c.fg, bg = bg },
-    SignColumn               = { bg = bg },
-    CursorLineSign           = { bg = bg },
-    EndOfBuffer              = { fg = bg, bg = bg },
-    MsgArea                  = { fg = c.white, bg = bg },
-    WinSeparator             = { fg = c.dim, bg = bg },
+    local groups = {
+      -- Core Backgrounds
+      Normal                   = { fg = c.fg, bg = bg },
+      NormalNC                 = { fg = c.fg, bg = bg },
+      SignColumn               = { bg = bg },
+      CursorLineSign           = { bg = bg },
+      EndOfBuffer              = { fg = bg, bg = bg },
+      MsgArea                  = { fg = c.white, bg = bg },
+      WinSeparator             = { fg = c.dim, bg = bg },
 
-    -- StatusLine, WinBar & Line Numbers
-    StatusLine               = { fg = c.orange, bg = bg, bold = true },
-    StatusLineNC             = { fg = c.dim, bg = bg },
-    WinBar                   = { fg = c.orange, bg = bg, bold = true },
-    WinBarNC                 = { fg = c.dim, bg = bg },
-    ModeMsg                  = { fg = c.orange },
-    LineNr                   = { fg = c.dim, bg = bg },
-    CursorLineNr             = { fg = c.orange, bg = bg, bold = true },
-    MatchParen               = { fg = c.cyan, bold = true, underline = true },
+      -- StatusLine, WinBar & Line Numbers
+      StatusLine               = { fg = c.orange, bg = bg, bold = true },
+      StatusLineNC             = { fg = c.dim, bg = bg },
+      WinBar                   = { fg = c.orange, bg = bg, bold = true },
+      WinBarNC                 = { fg = c.dim, bg = bg },
+      ModeMsg                  = { fg = c.orange },
+      LineNr                   = { fg = c.dim, bg = bg },
+      CursorLineNr             = { fg = c.orange, bg = bg, bold = true },
+      MatchParen               = { fg = c.cyan, bold = true, underline = true },
 
-    -- Floating Windows, Diagnostics & Pmenu (Matches main canvas—no grey boxes)
-    NormalFloat              = { fg = c.white, bg = bg },
-    FloatBorder              = { fg = c.accent, bg = bg },
-    Pmenu                    = { fg = c.fg, bg = bg },
-    PmenuSbar                = { bg = bg },
-    DiagnosticFloatingError  = { fg = c.red, bg = bg },
-    DiagnosticFloatingWarn   = { fg = c.yellow, bg = bg },
-    DiagnosticFloatingInfo   = { fg = c.cyan, bg = bg },
-    DiagnosticFloatingHint   = { fg = c.green, bg = bg },
+      -- Floating Windows, Diagnostics & Pmenu (Matches main canvas—no grey boxes)
+      NormalFloat              = { fg = c.white, bg = bg },
+      FloatBorder              = { fg = c.accent, bg = bg },
+      Pmenu                    = { fg = c.fg, bg = bg },
+      PmenuSbar                = { bg = bg },
+      DiagnosticFloatingError  = { fg = c.red, bg = bg },
+      DiagnosticFloatingWarn   = { fg = c.yellow, bg = bg },
+      DiagnosticFloatingInfo   = { fg = c.cyan, bg = bg },
+      DiagnosticFloatingHint   = { fg = c.green, bg = bg },
 
-    -- GitSigns & Diffs
-    GitSignsAdd              = { fg = c.green, bg = bg },
-    GitSignsChange           = { fg = c.yellow, bg = bg },
-    GitSignsDelete           = { fg = c.red, bg = bg },
-    diffAdded                = { fg = c.green },
-    diffRemoved              = { fg = c.red },
+      -- GitSigns & Diffs
+      GitSignsAdd              = { fg = c.green, bg = bg },
+      GitSignsChange           = { fg = c.yellow, bg = bg },
+      GitSignsDelete           = { fg = c.red, bg = bg },
+      diffAdded                = { fg = c.green },
+      diffRemoved              = { fg = c.red },
 
-    -- Neo-tree
-    NeoTreeNormal            = { fg = c.fg, bg = bg },
-    NeoTreeNormalNC          = { fg = c.fg, bg = bg },
-    NeoTreeEndOfBuffer       = { fg = bg, bg = bg },
-    NeoTreeRootName          = { fg = c.purple, bold = true },
-    NeoTreeDirectoryName     = { fg = c.accent },
-    NeoTreeDirectoryIcon     = { fg = c.accent },
-    NeoTreeGitModified       = { fg = c.yellow },
-    NeoTreeGitAdded          = { fg = c.green },
-    NeoTreeGitDeleted        = { fg = c.red },
-    NeoTreeGitUntracked      = { fg = c.cyan },
-    NeoTreeGitUnstaged       = { fg = c.yellow },
-    NeoTreeGitStaged         = { fg = c.green },
+      -- Neo-tree
+      NeoTreeNormal            = { fg = c.fg, bg = bg },
+      NeoTreeNormalNC          = { fg = c.fg, bg = bg },
+      NeoTreeEndOfBuffer       = { fg = bg, bg = bg },
+      NeoTreeRootName          = { fg = c.purple, bold = true },
+      NeoTreeDirectoryName     = { fg = c.accent },
+      NeoTreeDirectoryIcon     = { fg = c.accent },
+      NeoTreeGitModified       = { fg = c.yellow },
+      NeoTreeGitAdded          = { fg = c.green },
+      NeoTreeGitDeleted        = { fg = c.red },
+      NeoTreeGitUntracked      = { fg = c.cyan },
+      NeoTreeGitUnstaged       = { fg = c.yellow },
+      NeoTreeGitStaged         = { fg = c.green },
 
-    -- Telescope
-    TelescopeNormal          = { fg = c.fg, bg = bg },
-    TelescopePromptNormal    = { fg = c.white, bg = bg },
-    TelescopeResultsNormal   = { fg = c.fg, bg = bg },
-    TelescopePreviewNormal   = { fg = c.fg, bg = bg },
-    TelescopeBorder          = { fg = c.dim, bg = bg },
-    TelescopePromptBorder    = { fg = c.accent, bg = bg },
-    TelescopePromptPrefix    = { fg = c.orange, bg = bg },
-    TelescopePromptTitle     = { fg = c.accent, bg = bg, bold = true },
-    TelescopeResultsTitle    = { fg = c.purple, bg = bg, bold = true },
-    TelescopePreviewTitle    = { fg = c.green, bg = bg, bold = true },
-    TelescopeSelection       = { fg = c.orange, bg = bg, bold = true },
-    TelescopeSelectionCaret  = { fg = c.orange, bg = bg },
-    TelescopeMatching        = { fg = c.orange, bold = true },
+      -- Telescope
+      TelescopeNormal          = { fg = c.fg, bg = bg },
+      TelescopePromptNormal    = { fg = c.white, bg = bg },
+      TelescopeResultsNormal   = { fg = c.fg, bg = bg },
+      TelescopePreviewNormal   = { fg = c.fg, bg = bg },
+      TelescopeBorder          = { fg = c.dim, bg = bg },
+      TelescopePromptBorder    = { fg = c.accent, bg = bg },
+      TelescopePromptPrefix    = { fg = c.orange, bg = bg },
+      TelescopePromptTitle     = { fg = c.accent, bg = bg, bold = true },
+      TelescopeResultsTitle    = { fg = c.purple, bg = bg, bold = true },
+      TelescopePreviewTitle    = { fg = c.green, bg = bg, bold = true },
+      TelescopeSelection       = { fg = c.orange, bg = bg, bold = true },
+      TelescopeSelectionCaret  = { fg = c.orange, bg = bg },
+      TelescopeMatching        = { fg = c.orange, bold = true },
 
-    -- Fugitive
-    fugitiveHeader           = { fg = c.accent, bold = true },
-    fugitiveStagedHeading    = { fg = c.green, bold = true },
-    fugitiveUnstagedHeading  = { fg = c.yellow, bold = true },
-    fugitiveUntrackedHeading = { fg = c.cyan, bold = true },
-    fugitiveStagedModifier   = { fg = c.green, bold = true },
-    fugitiveUnstagedModifier = { fg = c.red, bold = true },
-    fugitiveHash             = { fg = c.purple },
-  }
+      -- Fugitive
+      fugitiveHeader           = { fg = c.accent, bold = true },
+      fugitiveStagedHeading    = { fg = c.green, bold = true },
+      fugitiveUnstagedHeading  = { fg = c.yellow, bold = true },
+      fugitiveUntrackedHeading = { fg = c.cyan, bold = true },
+      fugitiveStagedModifier   = { fg = c.green, bold = true },
+      fugitiveUnstagedModifier = { fg = c.red, bold = true },
+      fugitiveHash             = { fg = c.purple },
+    }
 
-  for group, opts in pairs(groups) do
-    vim.api.nvim_set_hl(0, group, opts)
+    for group, opts in pairs(groups) do
+      vim.api.nvim_set_hl(0, group, opts)
+    end
   end
 end
 
@@ -210,12 +213,6 @@ vim.api.nvim_create_user_command("ToggleTransparency", toggle_transparency, {})
 vim.keymap.set("n", "<leader>ut", toggle_transparency, { desc = "Toggle background transparency" })
 
 -- Apply on startup and whenever :colorscheme changes
-set_custom_highlights()
-vim.api.nvim_create_autocmd("ColorScheme", {
-  pattern = "*",
-  callback = set_custom_highlights,
-})
-
 set_custom_highlights()
 
 vim.api.nvim_create_autocmd("ColorScheme", {
@@ -240,6 +237,8 @@ local plugins = {
   "tpope/vim-fugitive",
   "lewis6991/gitsigns.nvim",
   "SmiteshP/nvim-navic",
+  "ayu-theme/ayu-vim",
+  "fenetikm/falcon",
 }
 
 local installed_new = false
