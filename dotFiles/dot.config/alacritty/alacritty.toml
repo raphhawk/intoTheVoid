@@ -1,0 +1,62 @@
+general.import = [
+  # "~/.config/alacritty/themes/themes/ayu_dark.toml"
+  "~/.config/alacritty/themes/themes/falcon.toml"
+]
+
+# [colors.primary]
+# background = '#0f1419'
+# foreground = '#e6b450'
+
+[cursor]
+blink_interval = 750
+blink_timeout = 5
+
+[cursor.style]
+shape = "Block"
+blinking = "On"
+
+[colors.cursor]
+cursor = "CellForeground"
+text = "CellBackground"
+
+
+[colors.search.focused_match]
+background = "0xadd7ff"
+foreground = "0x1b1e28"
+
+[colors.search.matches]
+background = "0xadd7ff"
+foreground = "0x1b1e28"
+
+[colors.selection]
+background = "0x303340"
+text = "CellForeground"
+
+[colors.vi_mode_cursor]
+cursor = "CellForeground"
+text = "CellBackground"
+
+[env]
+TERM = "xterm-256color"
+[font]
+size = 13.0
+
+[font.normal]
+# family = "Noto Sans Mono"
+# family = "JetBrains Mono"
+family = "JetBrainsMonoNerdFont"
+style = "Regular Nerd Font"
+# style = "Regular" 
+
+[font.offset]
+x = 0
+y = 1
+
+[window]
+opacity=1.92
+# blur=true
+
+[window.padding]
+x = 10
+y = 10
+
