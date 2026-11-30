@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <!--<windowRules>
+    <windowRule identifier="*" serverDecoration="no" />
+  </windowRules>-->
+  <mouse>
+    <default />
+    <context name="Root">
+      <mousebind button="Left" action="Press" />
+      <mousebind button="Right" action="Press" />
+    </context>
+  </mouse>
+  <theme>
+    <name>noctalia</name>
+    <dropShadows>yes</dropShadows>
+    <maximizedDecoration>none</maximizedDecoration>
+  </theme>
+  <keyboard>
+    <default/>
+    <keybind key="W-Return">
+      <action name="Execute" command="alacritty"/>
+    </keybind>
+    <keybind key="W-S-f">
+      <action name="Execute" command="firefox"/>
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute" command="dolphin"/>
+    </keybind>
+    <keybind key="W-S-q">
+      <action name="close"/>
+    </keybind>
+    <keybind key="W-S-e">
+      <action name="Exit"/>
+    </keybind>
+    <!--<keybind key="W-S-x">
+      <action name="Execute" command="swaylock -f -i $HOME/Downloads/pexels-stywo-1668246.jpg -s fill"/>
+    </keybind>
+    <keybind key="W-d">
+      <action name="Execute" command="fuzzel"/>
+    </keybind>
+    -->
+    <keybind key="W-Up">
+      <action name="ToggleMaximize"/>
+    </keybind>
+
+    <keybind key="W-d">
+      <action name="Execute" command="noctalia msg panel-toggle launcher" />
+    </keybind>
+    <keybind key="W-s">
+      <action name="Execute" command="noctalia msg panel-toggle control-center" />
+    </keybind>
+    <keybind key="W-,">
+      <action name="Execute" command="noctalia msg settings-toggle" />
+    </keybind>
+    <keybind key="W-S-x">
+      <action name="Execute" command="noctalia msg session lock" />
+    </keybind>
+    <keybind key="A-Tab">
+      <action name="Execute" command="noctalia msg window-switcher hold" />
+    </keybind>
+    <keybind key="A-S-Tab">
+      <action name="Execute" command="noctalia msg window-switcher hold reverse" />
+    </keybind>
+  </keyboard>
+</labwc_config>

@@ -1,0 +1,51 @@
+# window border
+window.active.border.color: #3daee9
+window.inactive.border.color: #31363b
+
+# ToggleKeybinds status indicator
+window.active.indicator.toggled-keybind.color: #da4453
+
+# window titlebar background
+window.active.title.bg.color: #31363b
+window.inactive.title.bg.color: #232629
+
+window.active.label.text.color: #eff0f1
+window.inactive.label.text.color: #7f8c8d
+window.label.text.justify: center
+
+# window button hover overlay
+window.button.hover.bg.color: #4d545b
+
+# window buttons
+window.active.button.unpressed.image.color: #eff0f1
+window.inactive.button.unpressed.image.color: #7f8c8d
+
+# menu
+menu.border.color: #31363b
+menu.items.bg.color: #232629
+menu.items.text.color: #eff0f1
+menu.items.active.bg.color: #3daee9
+menu.items.active.text.color: #232629
+menu.separator.color: #31363b
+menu.title.bg.color: #31363b
+menu.title.text.color: #eff0f1
+
+# on screen display (window-cycle dialog)
+osd.bg.color: #232629
+osd.border.color: #3daee9
+osd.label.text.color: #eff0f1
+osd.window-switcher.preview.border.color: #3daee9
+
+# disable window borders
+border.width: 0
+
+# window shadows (optional customization)
+window.active.shadow.size: 60
+window.inactive.shadow.size: 40
+window.active.shadow.color: #00000060
+window.inactive.shadow.color: #00000030
+
+# keep visible borders on menus and OSD (since border.width is now 0)
+menu.border.width: 1
+osd.border.width: 1
+
