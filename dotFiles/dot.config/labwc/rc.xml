@@ -52,7 +52,7 @@
     <keybind key="W-,">
       <action name="Execute" command="noctalia msg settings-toggle" />
     </keybind>
-    <keybind key="W-S-x">
+    <keybind key="W-l">
       <action name="Execute" command="noctalia msg session lock" />
     </keybind>
     <keybind key="A-Tab">
@@ -61,5 +61,27 @@
     <keybind key="A-S-Tab">
       <action name="Execute" command="noctalia msg window-switcher hold reverse" />
     </keybind>
+    <keybind key="XF86AudioRaiseVolume">
+      <action name="Execute" command="noctalia msg volume-up"/>
+    </keybind>
+    <keybind key="XF86AudioLowerVolume">
+      <action name="Execute" command="noctalia msg volume-down"/>
+    </keybind>
+    <keybind key="XF86AudioMute">
+      <action name="Execute" command="noctalia msg volume-mute"/>
+    </keybind>
+    <keybind key="W-S-s">
+      <action name="Execute">
+        <command>noctalia msg panel-toggle session</command>
+      </action>
+    </keybind>
+    <!-- toggle the bar when the left Windows (Super) key is pressed -->
+    <!-- <keybind key="Super_L">
+      <action name="Execute">
+        <command>noctalia msg bar-toggle</command>
+        <command>noctalia msg panel-toggle control-center</command>
+        <command>sh -c "noctalia msg bar-toggle &amp;&amp; noctalia msg panel-toggle launcher"</command>
+      </action>
+    </keybind>-->
   </keyboard>
 </labwc_config>

@@ -6,14 +6,20 @@ font_scale = 1.1500000096857548
 order = [ "superBar" ]
 
 [bar.superBar]
-center = []
-end = [ "clock", "clipboard", "control-center", "session" ]
+position = "bottom"
+margin_edge = 0
+margin_ends = 0
+radius = 0
+capsule = false
 padding = 23
-panel_overlap = 0
+panel_overlap = 1
 reserve_space = false
 show_on_workspace_switch = false
 smart_auto_hide = true
+widget_spacing = 20
 start = [ "launcher" ]
+center = ["taskbar"]
+end = [ "clock", "volume", "network", "battery",  "clipboard", "session" ]
 thickness = 36
 
 # position = "top"
@@ -35,12 +41,24 @@ thickness = 36
 # center = []
 # end = [ "control-center", "clock" ]
 
+[widget.clock]
+format = "{:%-I:%M %p}"
+
+[widget.network]
+peek = true
+
+[widget.taskbar]
+show_window_title = false       # Show window titles next to icons (default is false / icon-only)
+icon_scale = 1.6
+item_spacing = 10
+window_title_max_width = 120   # Max width per window title in pixels
+show_active_indicator = true   # Show a dot/underline under the focused window
 
 [dock]
 border_width = 1.0
 concave_edge_corners = false
 cross_axis_padding = 7
-enabled = true
+enabled = false
 icon_size = 31
 pinned = [ "Alacritty", "org.kde.dolphin", "firefox", "dev.zed.Zed", "org.kde.okular" ]
 reserve_space = false
