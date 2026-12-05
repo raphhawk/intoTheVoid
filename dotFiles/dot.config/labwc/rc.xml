@@ -76,10 +76,10 @@
       </action>
     </keybind>
     <!-- toggle the bar when the left Windows (Super) key is pressed -->
-    <!-- <keybind key="Super_L">
-      <action name="Execute">
-        <command>noctalia msg bar-toggle</command>
-        <command>noctalia msg panel-toggle control-center</command>
+    <keybind key="Super_L">
+      <action name="Execute" onRelease="yes">
+        <!--<command>noctalia msg bar-toggle</command>
+        <command>noctalia msg panel-toggle control-center</command>-->
         <command>sh -c "noctalia msg bar-toggle &amp;&amp; noctalia msg panel-toggle launcher"</command>
       </action>
     </keybind>-->
